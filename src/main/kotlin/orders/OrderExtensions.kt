@@ -1,5 +1,7 @@
 package orders
 
+import kotlin.math.roundToInt
+
 /**
  * Applies a percentage discount to every product in the order.
  *
@@ -14,5 +16,21 @@ fun Order.applyDiscount(
     discountPercent: Int,
     logger: ((String) -> Unit)? = null
 ) {
-    // TODO: apply discount to each product using extension + scoped functions
+    val currentProducts = products
+
+    currentProducts.forEach { product ->
+
+        val newPrice = (
+                product.price * (100 - discountPercent) / 100.0
+                ).roundToInt()
+
+        val discountedProduct = product.copy(price = newPrice)
+
+        removeProductById(product.id)
+        addProduct(discountedProduct)
+
+        logger?.invoke(
+            "Product ${product.id} discounted from ${product.price} to $newPrice"
+        )
+    }
 }

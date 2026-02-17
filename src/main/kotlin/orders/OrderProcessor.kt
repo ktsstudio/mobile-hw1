@@ -1,5 +1,7 @@
 package orders
 
+import orders.OrderStatus.*
+
 /**
  * Returns a human-readable description of the order status.
  * Use a `when` expression on [order].status:
@@ -8,6 +10,16 @@ package orders
  *   - Cancelled -> "Order {id} is cancelled: {reason}"
  */
 fun processOrder(order: Order): String {
-    // TODO: use when to return the appropriate string
-    return ""
+    return when (val status = order.status) {
+
+        Created ->
+            "Order ${order.id} is new"
+
+        Paid ->
+            "Order ${order.id} is paid"
+
+        is Cancelled ->
+            "Order ${order.id} is cancelled: ${status.reason}"
+    }
 }
+
