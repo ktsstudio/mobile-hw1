@@ -14,5 +14,18 @@ fun Order.applyDiscount(
     discountPercent: Int,
     logger: ((String) -> Unit)? = null
 ) {
-    // TODO: apply discount to each product using extension + scoped functions
+    // Итерируемся по копии списка (products возвращает toList),
+    // чтобы безопасно модифицировать содержимое заказа
+    products.forEach { originalProduct ->
+        val newPrice = originalProduct.price * (100 - discountPercent) / 100
+
+        val discountedProduct = originalProduct.copy(price = newPrice)
+
+        // Заменяем старый продукт на новый
+        removeProductById(originalProduct.id)
+        addProduct(discountedProduct)
+
+        // Логируем действие, если логгер передан
+        logger?.invoke("Discount applied to product ${originalProduct.id}: old price ${originalProduct.price}, new price $newPrice")
+    }
 }
