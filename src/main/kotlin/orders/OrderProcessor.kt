@@ -7,7 +7,8 @@ package orders
  *   - Paid     -> "Order {id} is paid"
  *   - Cancelled -> "Order {id} is cancelled: {reason}"
  */
-fun processOrder(order: Order): String {
-    // TODO: use when to return the appropriate string
-    return ""
+fun processOrder(order: Order): String = when (val currentStatus = order.status) {
+    OrderStatus.Created -> "Order ${order.id} is new"
+    OrderStatus.Paid -> "Order ${order.id} is paid"
+    is OrderStatus.Cancelled -> "Order ${order.id} is cancelled: " + currentStatus.reason
 }
